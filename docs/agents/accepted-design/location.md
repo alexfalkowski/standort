@@ -22,4 +22,5 @@ Standort embeds the GeoIP database and GeoJSON lookup data at build time.
 Refresh the assets when lookup freshness is needed and rebuild the service.
 Revisit adding an automatic freshness guard when there is a concrete stale-data
 failure or a documented freshness requirement.
-[Asset refresh instructions](../../../README.md) · [Dataset sources](../../../assets/SOURCES.md)
+[Asset refresh instructions](../../lookup-assets.md#-refresh-lookup-assets) ·
+[Dataset sources](../../../assets/SOURCES.md)
