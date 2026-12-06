@@ -17,7 +17,7 @@ executors:
       - image: alexfalkowski/go:5.28
   release:
     docker:
-      - image: alexfalkowski/release:8.57
+      - image: alexfalkowski/release:8.59
   alpine:
     docker:
       - image: alpine:latest
@@ -208,17 +208,7 @@ jobs:
       - checkout-submodules
       - attach_workspace:
           at: /tmp/workspace
-      - run:
-          name: Deploy published version
-          command: |
-            published_version_file="${APP_VERSION_FILE:-/tmp/workspace/release-version.txt}.published"
-            if [[ ! -f "$published_version_file" ]]; then
-              printf 'Missing manifest publication result: %s\n' "$published_version_file" >&2
-              exit 1
-            fi
-            if [[ -s "$published_version_file" ]]; then
-              APP_VERSION_FILE="$published_version_file" deploy
-            fi
+      - run: deploy
     resource_class: arm.large
 
 workflows:
