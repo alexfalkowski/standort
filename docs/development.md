@@ -34,10 +34,23 @@ make features
 make benchmarks
 ```
 
-For focused runs, pass paths relative to `test/`.
+Use a feature target to run one RPC over both HTTP and gRPC, or to check
+service health and metrics.
+
+| Target | Scenarios |
+| --- | --- |
+| `make features-get-location-by-ip` | v1 `GetLocationByIP` |
+| `make features-get-location-by-lat-lng` | v1 `GetLocationByLatLng` |
+| `make features-get-location` | v2 `GetLocation` |
+| `make features-lookup-locations` | v2 `LookupLocations` |
+| `make features-get-lookup-assets` | v2 `GetLookupAssets` |
+| `make features-service` | Scenarios outside the RPC groups, including health and metrics |
+
+Use `make features-http` or `make features-grpc` to select one transport.
+To select a specific file, pass a path relative to `test/`.
 
 ```sh
-make features feature=features/v2/transport/grpc/api.feature tags=@grpc
+make features feature=features/v2/get-location.feature tags=@grpc
 make benchmarks feature=features/v2/transport/http/benchmark.feature
 ```
 
@@ -62,8 +75,11 @@ make analyse
 make coverage
 ```
 
-Use `make specs` for focused Go testing. The main CircleCI build also uploads
-coverage to Codecov. See the [CircleCI workflow](../.circleci/config.yml).
+Use `make specs` for focused Go testing. In CircleCI, the six feature targets
+run in parallel. Each job stores its test reports and stages its Go coverage
+profiles in a separate workspace directory. The coverage job waits for all six
+feature jobs and the benchmark job, then combines the profiles and uploads the
+report to Codecov. See the [CircleCI workflow](../.circleci/config.yml).
 
 ## 🧬 Protobuf generation
 
