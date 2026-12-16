@@ -94,7 +94,8 @@ Feature tests (Ruby harness + Go test binary built with `-tags features`):
 make features
 ```
 
-- `make features` depends on `build-test` (see `bin/build/make/grpc.mak:126-129` and `:212-215`).
+- `make features` depends on `build-test`. The [feature targets](docs/development.md#-feature-tests-and-benchmarks)
+  select one RPC, the service checks, or one transport.
 - There is a Go test behind the `features` build tag in `main_test.go:1-11`.
 
 Benchmarks (Ruby harness):
@@ -232,10 +233,14 @@ make trivy-image platform=amd64
 
 ## CI signals (CircleCI)
 
-CircleCI runs (see `.circleci/config.yml`):
-- `make dep`, `make lint`, `make proto-breaking`, `make proto-stale`, `make sec`, `make features`, `make benchmarks`, `make analyse`, `make coverage`, `make codecov-upload`.
+[CircleCI](.circleci/config.yml) runs `make dep`, `make lint`,
+`make proto-breaking`, `make proto-stale`, `make sec`, and `make build-test`
+before the feature and benchmark jobs. The feature jobs run one RPC or the
+service scenarios and stage their profiles with `make cov-stage`. The
+benchmark job runs `make benchmarks` and `make analyse`. The coverage job
+runs `make cov-restore`, `make coverage`, and `make codecov-upload`.
 
-If you’re trying to match CI locally, use the same target sequence:
+Run the CI checks locally with all feature scenarios in one Cucumber invocation.
 
 ```sh
 make dep
