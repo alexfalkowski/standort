@@ -163,6 +163,15 @@ jobs:
             - standort-go-build-cache-
       - run: package
     resource_class: arm.large
+  push-proto:
+    executor: go
+    working_directory: ~/standort
+    steps:
+      - checkout-submodules
+      - attach_workspace:
+          at: /tmp/workspace
+      - run: make proto-push
+    resource_class: arm.large
   wait-all:
     executor: alpine
     resource_class: small
@@ -337,6 +346,13 @@ workflows:
           filters:
             branches:
               only: master
+      - push-proto:
+          context: buf
+          requires:
+            - version
+          filters:
+            branches:
+              only: master
       - wait-all:
           requires:
             - coverage
@@ -344,6 +360,7 @@ workflows:
             - test-docker-amd64
             - test-docker-arm64
             - version
+            - push-proto
             - package
             - release-docker-amd64
             - release-docker-arm64
