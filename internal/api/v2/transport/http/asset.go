@@ -1,7 +1,7 @@
 package http
 
 import (
-	"github.com/alexfalkowski/go-service/v3/context"
+	"github.com/alexfalkowski/go-service/v4/context"
 	v2 "github.com/alexfalkowski/standort/v3/api/standort/v2"
 )
 

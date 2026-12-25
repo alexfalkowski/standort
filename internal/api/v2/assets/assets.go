@@ -1,8 +1,8 @@
 package assets
 
 import (
-	"github.com/alexfalkowski/go-service/v3/context"
-	"github.com/alexfalkowski/go-service/v3/meta"
+	"github.com/alexfalkowski/go-service/v4/context"
+	"github.com/alexfalkowski/go-service/v4/meta"
 	v2 "github.com/alexfalkowski/standort/v3/api/standort/v2"
 	"github.com/alexfalkowski/standort/v3/internal/assets"
 )

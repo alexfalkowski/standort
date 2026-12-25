@@ -3,7 +3,7 @@ package orb
 import (
 	"embed"
 
-	"github.com/alexfalkowski/go-service/v3/errors"
+	"github.com/alexfalkowski/go-service/v4/errors"
 	"github.com/alexfalkowski/go-signal/v2"
 	"github.com/alexfalkowski/standort/v3/internal/location/orb/provider"
 	"github.com/alexfalkowski/standort/v3/internal/location/orb/provider/rtree"

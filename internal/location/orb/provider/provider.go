@@ -1,6 +1,6 @@
 package provider
 
-import "github.com/alexfalkowski/go-service/v3/context"
+import "github.com/alexfalkowski/go-service/v4/context"
 
 // Provider resolves a latitude/longitude coordinate to location codes.
 //

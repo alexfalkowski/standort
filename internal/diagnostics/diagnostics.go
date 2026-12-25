@@ -3,7 +3,7 @@ package diagnostics
 import (
 	"maps"
 
-	"github.com/alexfalkowski/go-service/v3/errors"
+	"github.com/alexfalkowski/go-service/v4/errors"
 )
 
 const (
