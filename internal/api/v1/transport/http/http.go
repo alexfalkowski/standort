@@ -1,7 +1,7 @@
 package http
 
 import (
-	"github.com/alexfalkowski/go-service/v3/net/http/rpc"
+	"github.com/alexfalkowski/go-service/v4/net/http/rpc"
 	v1 "github.com/alexfalkowski/standort/v3/api/standort/v1"
 	"github.com/alexfalkowski/standort/v3/internal/api/v1/location"
 )

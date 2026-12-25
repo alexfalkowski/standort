@@ -1,7 +1,7 @@
 package grpc
 
 import (
-	"github.com/alexfalkowski/go-service/v3/net/grpc"
+	"github.com/alexfalkowski/go-service/v4/net/grpc"
 	v1 "github.com/alexfalkowski/standort/v3/api/standort/v1"
 	"github.com/alexfalkowski/standort/v3/internal/api/v1/location"
 )

@@ -3,10 +3,10 @@ package location
 import (
 	"fmt"
 
-	"github.com/alexfalkowski/go-service/v3/context"
-	"github.com/alexfalkowski/go-service/v3/errors"
-	"github.com/alexfalkowski/go-service/v3/meta"
-	"github.com/alexfalkowski/go-service/v3/net/grpc/codes"
+	"github.com/alexfalkowski/go-service/v4/context"
+	"github.com/alexfalkowski/go-service/v4/errors"
+	"github.com/alexfalkowski/go-service/v4/meta"
+	"github.com/alexfalkowski/go-service/v4/net/grpc/codes"
 	v2 "github.com/alexfalkowski/standort/v3/api/standort/v2"
 	"github.com/alexfalkowski/standort/v3/internal/api/location"
 	"github.com/alexfalkowski/standort/v3/internal/diagnostics"

@@ -5,9 +5,9 @@ import (
 	"math"
 	"net"
 
-	"github.com/alexfalkowski/go-service/v3/context"
-	"github.com/alexfalkowski/go-service/v3/errors"
-	"github.com/alexfalkowski/go-service/v3/strings"
+	"github.com/alexfalkowski/go-service/v4/context"
+	"github.com/alexfalkowski/go-service/v4/errors"
+	"github.com/alexfalkowski/go-service/v4/strings"
 	"github.com/alexfalkowski/standort/v3/internal/location/continent"
 	country "github.com/alexfalkowski/standort/v3/internal/location/country/provider"
 	ip "github.com/alexfalkowski/standort/v3/internal/location/ip/provider"

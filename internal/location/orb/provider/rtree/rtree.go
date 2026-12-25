@@ -4,9 +4,9 @@ import (
 	"embed"
 	"errors"
 
-	"github.com/alexfalkowski/go-service/v3/context"
-	"github.com/alexfalkowski/go-service/v3/runtime"
-	"github.com/alexfalkowski/go-service/v3/strings"
+	"github.com/alexfalkowski/go-service/v4/context"
+	"github.com/alexfalkowski/go-service/v4/runtime"
+	"github.com/alexfalkowski/go-service/v4/strings"
 	"github.com/paulmach/orb/geojson"
 	"github.com/tidwall/rtree"
 )

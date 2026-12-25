@@ -1,7 +1,7 @@
 package gountries
 
 import (
-	"github.com/alexfalkowski/go-service/v3/context"
+	"github.com/alexfalkowski/go-service/v4/context"
 	"github.com/pariz/gountries"
 )
 

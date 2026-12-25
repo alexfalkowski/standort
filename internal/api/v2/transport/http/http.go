@@ -1,9 +1,9 @@
 package http
 
 import (
-	"github.com/alexfalkowski/go-service/v3/context"
-	"github.com/alexfalkowski/go-service/v3/net/http/meta"
-	"github.com/alexfalkowski/go-service/v3/net/http/rpc"
+	"github.com/alexfalkowski/go-service/v4/context"
+	"github.com/alexfalkowski/go-service/v4/net/http/meta"
+	"github.com/alexfalkowski/go-service/v4/net/http/rpc"
 	v2 "github.com/alexfalkowski/standort/v3/api/standort/v2"
 	"github.com/alexfalkowski/standort/v3/internal/api/v2/assets"
 	"github.com/alexfalkowski/standort/v3/internal/api/v2/location"
