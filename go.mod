@@ -9,7 +9,7 @@ require (
 	github.com/alexfalkowski/go-service/v3 v3.69.0
 	github.com/alexfalkowski/go-signal/v2 v2.2.0
 	github.com/pariz/gountries v0.1.6
-	github.com/paulmach/orb v0.14.0
+	github.com/paulmach/orb v0.15.0
 	github.com/tidwall/rtree v1.11.1
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006
 	google.golang.org/grpc v1.86.0
