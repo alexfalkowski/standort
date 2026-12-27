@@ -5,8 +5,8 @@ go 1.27.0
 require (
 	git.jlel.se/jlelse/go-geouri v0.0.0-20210525190615-a9c1d50f42d6
 	github.com/IncSW/geoip2 v0.1.4
-	github.com/alexfalkowski/go-health/v2 v2.45.0
-	github.com/alexfalkowski/go-service/v4 v4.5.0
+	github.com/alexfalkowski/go-health/v2 v2.45.1
+	github.com/alexfalkowski/go-service/v4 v4.6.0
 	github.com/alexfalkowski/go-signal/v2 v2.2.0
 	github.com/pariz/gountries v0.1.6
 	github.com/paulmach/orb v0.15.0
