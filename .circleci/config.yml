@@ -35,7 +35,26 @@ commands:
 executors:
   go:
     docker:
-      - image: alexfalkowski/go:5.46
+      - image: &go_image alexfalkowski/go:5.46
+  go-with-otel:
+    docker:
+      - image: *go_image
+      - image: otel/opentelemetry-collector
+        command: ["--config=env:OTEL_CONFIG"]
+        environment:
+          OTEL_CONFIG: |
+            receivers:
+              otlp:
+                protocols:
+                  grpc: {endpoint: "0.0.0.0:4317"}
+                  http: {endpoint: "0.0.0.0:4318"}
+            exporters:
+              nop: {}
+            service:
+              pipelines:
+                logs: {receivers: [otlp], exporters: [nop]}
+                metrics: {receivers: [otlp], exporters: [nop]}
+                traces: {receivers: [otlp], exporters: [nop]}
   release:
     docker:
       - image: alexfalkowski/release:8.71
@@ -85,10 +104,11 @@ jobs:
     parameters:
       group:
         type: string
-    executor: go
+    executor: go-with-otel
     working_directory: ~/standort
     steps:
       - prepare-service
+      - run: dockerize -wait tcp://localhost:4318 -timeout 1m
       - run: make features-<< parameters.group >>
       - store_test_results:
           path: test/reports
@@ -101,10 +121,11 @@ jobs:
             - << parameters.group >>
     resource_class: arm.large
   benchmarks:
-    executor: go
+    executor: go-with-otel
     working_directory: ~/standort
     steps:
       - prepare-service
+      - run: dockerize -wait tcp://localhost:4318 -timeout 1m
       - run: make benchmarks
       - run: make analyse
       - store_test_results:
