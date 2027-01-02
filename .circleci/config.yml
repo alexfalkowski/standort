@@ -35,7 +35,7 @@ commands:
 executors:
   go:
     docker:
-      - image: &go_image alexfalkowski/go:5.46
+      - image: &go_image alexfalkowski/go:5.49
   go-with-otel:
     docker:
       - image: *go_image
@@ -57,7 +57,7 @@ executors:
                 traces: {receivers: [otlp], exporters: [nop]}
   release:
     docker:
-      - image: alexfalkowski/release:8.71
+      - image: alexfalkowski/release:8.72
   alpine:
     docker:
       - image: alpine:latest
